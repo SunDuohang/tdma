@@ -1,0 +1,2 @@
+p=478.584,2444.94;i=misc/f_35omnet_s;is=s
+p=936.36,2673.828;i=misc/f_35omnet_s;is=s

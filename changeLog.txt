@@ -1,0 +1,290 @@
+************************2021-09-14 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]--set params to fit frame structure
+1.change 'slotDuration' from 10ms to 1ms;
+2.change 'frameLength' from 10 to 50;
+3.change 'ackTimeout' from 9.5ms to 0.95ms;
+4.change 'numNodes' from 10 to 8;
+
+[TdmaMac.ned]
+1.set 'slotDuration' as default 1ms;
+2.set 'frameLength' as default 50;
+
+[TdmaScheduler.ned]
+1.set 'slotDuration' as default 1ms;
+2.set 'frameLength' as default 50;
+
+********add********
+[TdmaMac.h]
+1.add new dependency "PacketQueue.h";
+2.add new queue "ctrlQueue";
+
+************************2021-09-16 by xjtutzh***********************************
+********modify********
+[TdmaMac.cc]
+1.refactor method invokation registerClient() and params;
+
+[TdmaScheduler.cc]
+1.refactor method implementation registerClient() and params;
+2.refactor method createSchedule();
+
+[TdmaScheduler.h]
+1.refactor method implementation registerClient() and params;
+
+********add********
+[TdmaMac.h]
+1.add new queue "gapQueue";
+
+[TdmaMac.cc]
+1.add initialization of queue "ctrlQueue" and "gapQueue";
+
+[TdmaScheduler.h]
+1.add two type of buffer "ctrlBufferStatus" and "gapBufferStatus";
+2.add two method announcement of reportCtrlBufferStatus() and reportGapBufferStatus();
+3.add a const param "protectionCode" for recognizing protection slots;
+4.add a new msg "protectionMessage" for protection slots;
+5.add a const param "sectionLength" and set to 5;
+
+[TdmaScheduler.cc]
+1.add two method implementation of reportCtrlBufferStatus() and reportGapBufferStatus();
+2.add initialization of msg "protectionMessage";
+
+************************2021-09-18 by xjtutzh***********************************
+********modify********
+[TdmaMac.cc]
+1.refactor method handleUpperPacket() temporarily;
+2.refactor method acked();
+3.refactor method handleSelfMessage();
+4.refactor method setSchedule();
+
+********add********
+[TdmaMac.h]
+1.add two msg params "ctrlSelfMessage" and "gapSelfMessage" indicating ctrlMsg and gapMsg;
+2.add three params "nodeSection", "ctrlSection", "gapSection" as the length of each part;
+3.add two method announcement of hasGrant(**) and hasFutureGrant(**);
+4.add two method announcement of getNextTransmissionSlot(**) and getFirstSlotInNextFrame(**);
+
+[TdmaMac.cc]
+1.add two msg params "ctrlSelfMessage" and "gapSelfMessage" indicating ctrlMsg and gapMsg;
+3.add two method implementation of hasGrant(**) and hasFutureGrant(**);
+4.add two method implementation of getNextTransmissionSlot(**) and getFirstSlotInNextFrame(**);
+
+************************2021-09-19 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.restore "ackTimeout" from 0.95ms to 49.5ms;
+2.change "repeat" from 40 to 10;
+3.change "**.wlan[*].bitrate" from 0.25Mbps to 5Mbps (prevent from triggering ackTimeout);
+4.restore "numNodes" from 8 to 9;
+
+[TdmaMac.h]
+1.refator "ctrlQueue" and "gapQueue" to type cQueue;
+
+[TdmaMac.cc]
+1.change some methods invoking along with the statement of "ctrlQueue" and "gapQueue";
+
+[TdmaScheduler.cc]
+1.modify method createSchedule() to change slots assignment for "numNodes=9" scenerio;
+
+************************2021-09-26 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.change "detectionRange" from 10000000000m to 100m;
+2.change "communicationRange" from 1000000000m to 80m;
+
+[TdmaMac.cc]
+1.change "useAck" to "false";
+
+************************2021-09-27 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.change "detectionRange" from 100m to 1000m;
+2.change "communicationRange" from 80m to 800m;
+
+[TdmaScheduler.cc]
+1.modify method createSchedule();
+
+********add********
+[TdmaMac.cc]
+1.add a method getCurrentSloIndex() for getting current slot index;
+2.add a vector<int> as for slotassignment;
+3.add a method setSlotAssignment() for callback;
+
+[TdmaMac.h]
+1.add a method getCurrentSloIndex() for getting current slot index;
+2.add and initialize a vector<int> as for slotassignment;
+3.add a method setSlotAssignment() for callback;
+4.add a map<int,MacAddress> for nodeId and macAddrs;
+
+[TdmaScheduler.h]
+1.add a vector<int> as for slotassignment;
+
+[TdmaScheduler.cc]
+1.add and initialize a vector<int> as for slotassignment;
+
+************************2021-09-28 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.change "messageLength" from 1000B to 300B;
+
+[TdmaMac.cc]
+1.modify method handleSelfMessage();
+
+************************2021-10-12 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.remove node[0] and relevant setting;
+
+********add********
+[RlcHeader.msg]
+1.add a param "nextAddress" indicating the next hop addrs;
+
+************************2021-10-13 by xjtutzh***********************************
+********modify********
+[TdmaMac]
+1.incomplete adjustment in method handleUpperPacket();
+
+********add********
+[others]
+1.push to git repository for teamwork, "https://github.com/Tisolate/tdma.git";
+
+[TdmaScheduler.h]
+1.add a method createSlotAssignment() for getting slot assign strategy;
+2.add a method getFirstRouteNode() for searching hopNode;
+3.add a static global array "globalRouting";
+
+[TdmaScheduler.cc]
+1.add a method createSlotAssignment() for getting slot assign strategy;
+2.add a method getFirstRouteNode() for searching hopNode;
+
+[TdmaMac.h]
+1.add new queue "hopQueue";
+2.add a method getIdByMacAddr() for re-resolving macAddr;
+
+[TdmaMac.cc]
+1.add a method getIdByMacAddr() for re-resolving macAddr;
+
+************************2021-10-14 by xjtutzh***********************************
+********modify********
+[Global]
+1.details update as regarding to nodeIndex and numNodes;
+
+[TdmaMac.cc]
+1.make implementation of method handleUpperPacket() completed;
+2.fill the block of method handleLowerPacket();
+
+[TdmaScheduler.cc]
+1.details update as regarding to hopBufferStatus;
+
+********add********
+[TdmaMac.h]
+1.add method handleLowerPacket() override;
+2.add method dropFrame() to replace the operation of dropping frame in AckingMac;
+
+[TdmaMac.cc]
+1.add method handleLowerPacket() override;
+
+[TdmaScheduler.h]
+1.add a buffer "hopBufferStatus";
+2.add a method reportHopBufferStatus();
+
+[TdmaScheduler.cc]
+1.add a method reportHopBufferStatus();
+
+************************2021-10-17 by xjtutzh***********************************
+********modify********
+[Global]
+1.details update as regarding to hopId updates;
+
+[TdmaMac.cc]
+1.make implementation of method handleLowerPacket() completed;
+2.make implementation of method handleSelfMessage() completed, but needs to fix competition of slots between hopQueue and txQueue;
+
+************************2021-10-22 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.adjust ini hierarchy level;
+
+[TdmaMac.cc]
+1.details adjustment;
+
+************************2021-10-23 by xjtutzh***********************************
+********modify********
+[omnetpp.ini]
+1.replace "UdpBasicApp" with "MyUdpApp";
+2.modify value of parameter "destAddresses";
+
+********add********
+[omnetpp.ini]
+1.add a new config to assign different destAddress for each node;
+
+[package app]
+1.add new app "MyUdpApp.cc","MyUdpApp.h","MyUdpApp.ned" extends UdpBasciApp;
+
+[MyUdpApp.h]
+1.add method chooseDestAddr() override;
+
+[MyUdpApp.cc]
+1.add method implementation chooseDestAddr() ovverride;
+
+************************2021-10-25 by xjtutzh***********************************
+********modify********
+[TdmaScheduler.cc]
+1.edit method createSlotAssignment();
+
+[TdmaInterface.ned]
+1.delete rlc relevant setting to remove Rlc-level;
+
+[TdmaMac.cc]
+1.modify some details in related to MacAddressReq,MacAddressInd,NextHopAddressReq tags in methods handleSelfMessage(),handleUpperPacket(),handleLowerPacket(),dropFrame();
+
+********add********
+[TdmaMac.cc]
+1.add method getIdByIpv4Addr(),resolveIpv4Address() functioning as method getIdByMacAddr(),resolveMacAddress();
+
+[TdmaMac.h]
+1.add method getIdByIpv4Addr(),resolveIpv4Address() functioning as method getIdByMacAddr(),resolveMacAddress();
+
+************************2021-10-27 by xjtutzh***********************************
+********modify********
+[TdmaMac.cc]
+1.modify details in method handleUpperPacket(), handleLowerPacket() and handleSelfMessage();
+
+********add********
+[Global]
+1.add MacFrame.msg including frame setting of SAR,SAA,HELLO,GAPSAR,GAPSAA;
+
+[TdmaMac.cc]
+1.add method createPkt(),createHELLO(),createGAPSAR() to indicates different kinds of ctrlPkt and gapPkt;
+
+[TdmaMac.h]
+1.add method createPkt(),createHELLO(),createGAPSAR() to indicates different kinds of ctrlPkt and gapPkt;
+
+************************2021-10-29 by xjtutzh***********************************
+********add********
+[TdmaMac.cc]
+1.add method createSAR(),createSAA(),createGAPSAA() to indicates different kinds of ctrlPkt and gapPkt;
+
+[TdmaMac.h]
+1.add method createSAR(),createSAA(),createGAPSAA() to indicates different kinds of ctrlPkt and gapPkt;
+
+************************2021-10-29 to 2021-12-13 by xjtutzh***********************************
+********add********
+[Global]
+1.too much details;
+2.especially integration work;
+
+************************2021-12-13 to 2021-12-23 by xjtutzh***********************************
+********add********
+
+************************2022-2-16 by xjtutzh***********************************
+********add********
+[Global]
+1.add 8 nodes dynamic resource assignment to 24 nodes;
+2.via SAA & SAR to apply and allocate slots to request&response nodes;
+
+
+************************2022-5-12 by xjtutzh***********************************
+********add********
+1.accessTime and setter;
+2.expand priority levels from 5 to 9, adjust ini setting correspondingly;
